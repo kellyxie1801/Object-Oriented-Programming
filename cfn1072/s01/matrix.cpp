@@ -33,7 +33,7 @@ public:
 
     string toString() const 
     {
-        return std::to_string(coeff(0,0)) + " " + std::to_string(coeff(0,1)) + "\n" + std::to_string(coeff(1,0)) + " " + std::to_string(coeff(1,1));
+        return std::to_string(static_cast<int>(coeff(0,0))) + " " + std::to_string(static_cast<int>(coeff(0,1))) + "\n" + std::to_string(static_cast<int>(coeff(1,0))) + " " + std::to_string(static_cast<int>(coeff(1,1)));
     }
 
     bool load(const char& name)
