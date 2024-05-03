@@ -5,7 +5,7 @@
 using std::cout, std::endl;
 using std::ifstream;
 using std::string, std::to_string;
-using std::max, std::floor;
+using std::max;
 
 class Pokemon 
 {
@@ -97,7 +97,7 @@ class Pokemon
         a = (double) this->attack;
         d = (double) other.defense;
 
-        hpLoss = floor((int) (max(p * (a - d) / 100.0, 0.0) + 1));
+        hpLoss = (int) floor((max(p * (a - d) / 100.0, 0.0) + 1));
 
         return hpLoss;
     }
