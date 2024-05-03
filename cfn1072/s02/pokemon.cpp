@@ -170,8 +170,7 @@ ifstream& operator>>(ifstream& input, Pokemon& pok)
     return input;
 }
 
-int main() 
-{
+int main() {
     Fukano fuka;
     Nebulak nebu;
 
@@ -190,6 +189,7 @@ int main()
         if (fukaAttack == "ember") if (fuka.ember(nebu).isKO()) break;
         if (nebuAttack == "scare") if (nebu.scare(fuka).isKO()) break;
         if (nebuAttack == "suck") if (nebu.suck(fuka).isKO()) break;
+        if (fukaAttack.empty() or nebuAttack.empty()) break;
         cout << fuka.stats() << endl; cout << nebu.stats() << endl;
     }
 
