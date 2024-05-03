@@ -60,9 +60,9 @@ class Pokemon
     {
         if (stat == "attack")
         {
-            if (this->attack + value <= 0)
+            if (this->attack + value <= 1)
             {
-                this->attack = 0;
+                this->attack = 1;
             }
             else if (this->attack + value >= 100)
             {
@@ -75,9 +75,9 @@ class Pokemon
         }
         else if (stat == "defense")
         {
-            if (this->defense + value <= 0)
+            if (this->defense + value <= 1)
             {
-                this->defense = 0;
+                this->defense = 1;
             }
             else if (this->defense + value >= 100)
             {
