@@ -1,6 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <string>
+#include <cmath>
 
 using std::cout, std::endl;
 using std::ifstream;
@@ -97,7 +98,7 @@ class Pokemon
         a = (double) this->attack;
         d = (double) other.defense;
 
-        hpLoss = (int) floor((max(p * (a - d) / 100.0, 0.0) + 1));
+        hpLoss = floor((int) (max(p * (a - d) / 100.0, 0.0) + 1));
 
         return hpLoss;
     }
