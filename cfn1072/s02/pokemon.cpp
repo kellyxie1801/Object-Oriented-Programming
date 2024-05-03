@@ -5,7 +5,7 @@
 using std::cout, std::endl;
 using std::ifstream;
 using std::string, std::to_string;
-using std::max;
+using std::max, std::floor;
 
 class Pokemon 
 {
