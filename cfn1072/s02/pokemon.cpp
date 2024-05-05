@@ -1,7 +1,6 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-#include <cmath>
 
 using std::cout, std::endl;
 using std::ifstream;
