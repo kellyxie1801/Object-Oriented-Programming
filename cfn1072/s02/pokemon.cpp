@@ -97,7 +97,7 @@ class Pokemon
         a = (double) this->attack;
         d = (double) other.defense;
 
-        hpLoss = floor((int) (max(p * (a - d) / 100.0, 0.0) + 1));
+        hpLoss = (int) (max(p * (a - d) / 100.0, 0.0) + 1);
 
         return hpLoss;
     }
