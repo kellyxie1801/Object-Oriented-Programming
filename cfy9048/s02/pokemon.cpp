@@ -23,7 +23,7 @@ public:
     }
 
     string stats() const {
-       return "(HP: " + to_string(currentHP) + "/" + to_string(baseHP) + ", ATK: " + to_string(attack) + ", DEF:" + to_string(defense) +")"; 
+       return "(HP: " + to_string(currentHP) + "/" + to_string(baseHP) + ", ATK: " + to_string(attack) + ", DEF: " + to_string(defense) + ")"; 
     }
 
     void setPok(int hp, int att, int def){
