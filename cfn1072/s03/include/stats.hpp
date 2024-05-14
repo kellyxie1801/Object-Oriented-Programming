@@ -66,6 +66,10 @@ class Stat
             {
                 this->_current = this->base;  
             }
+            else
+            {
+                this->_current += delta;
+            }
         }
         else if (this->_current + delta >= 100)
         {

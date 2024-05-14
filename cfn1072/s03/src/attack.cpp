@@ -11,7 +11,16 @@ int Attack::getDamage(const Pokemon& caster, const Pokemon& target)
         return 0;
     }
     int dmg;
-    dmg = (int) max(this->power * (caster.atk.current * caster.level - target.def.current * target.level) / (100.0 * ((caster.level + target.level) / 2)), 0.0) + 1;
+    double p, a, la, d, ld, lm;
+    p = (double) this->power;
+    a = (double) caster.atk.current;
+    la = (double) caster.level;
+    d = (double) target.def.current;
+    ld = (double) target.level;
+    lm = (double) (caster.level + target.level) / 2;
+
+    dmg = (int) max(p*(a*la - d*ld)/(100.0 * lm), 0.0) + 1;
+
     return dmg;
 }
 
