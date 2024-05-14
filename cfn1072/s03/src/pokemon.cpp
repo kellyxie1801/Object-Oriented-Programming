@@ -1,6 +1,4 @@
 #include "pokemon.hpp"
-#include <ostream>
-using std::ostream;
 
 Pokemon::Pokemon(const string& name, int level) : name(name), level(level), currentMove(0), asleep(false), hp(Stat(true)), atk(Stat(false)), def(Stat(false)) {}
 

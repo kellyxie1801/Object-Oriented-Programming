@@ -1,7 +1,7 @@
 #pragma once
 #include "pokemon.hpp"
 
-class Pokemon;  // Important !
+class Pokemon; // Important !
 class Attack 
 {
     int power;

@@ -4,8 +4,7 @@
 #include <vector>
 #include <iostream>
 using std::vector;
-using std::istream;
-using std::ostream;
+using std::istream, std::ostream;
 
 class Attack;
 class Pokemon 

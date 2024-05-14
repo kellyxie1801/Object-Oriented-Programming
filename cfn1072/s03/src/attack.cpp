@@ -1,5 +1,4 @@
 #include "attack.hpp"
-
 using std::max;
 
 Attack::Attack (int power): power(power) {}
