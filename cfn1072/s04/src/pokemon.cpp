@@ -3,7 +3,7 @@ using std::cout, std::endl;
 
 int Pokemon::numPokemons = 0;
 
-Pokemon::Pokemon(const string& name, int level) : name(name), level(level), currentMove(0), asleep(false), hp(Stat(true)), atk(Stat(false)), def(Stat(false)) 
+Pokemon::Pokemon(const string& name, int level) : name(name), level(level), currentMove(0), asleep(false), affected(false), hp(Stat(true)), atk(Stat(false)), def(Stat(false)) 
 {
     numPokemons++;
 }

@@ -7,9 +7,6 @@ class Attack
     int power;
 
     public:
-    static bool applyDamage;
-
-    public:
     Attack(int power);
     int getDamage(const Pokemon& caster, const Pokemon& target);
     void execute(Pokemon& caster, Pokemon& target);

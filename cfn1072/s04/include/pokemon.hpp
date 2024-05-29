@@ -21,6 +21,7 @@ private:
 
 public:
     bool asleep;
+    bool affected;
     Stat hp;
     Stat atk;
     Stat def;

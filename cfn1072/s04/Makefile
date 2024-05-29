@@ -4,7 +4,7 @@ CXX_FLAGS := -std=c++17 -Wall -Wextra -Wpedantic -g
 SRC     := src
 INCLUDE := include
 
-all: clean main.exe
+all: clean main.exe run
 
 main.exe: main.cpp $(SRC)/*.cpp
 	$(CXX) $(CXX_FLAGS) -I$(INCLUDE) $^ -o $@
