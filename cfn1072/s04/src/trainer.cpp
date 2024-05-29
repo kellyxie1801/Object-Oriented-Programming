@@ -73,8 +73,7 @@ bool Trainer::encounter(ifstream& inputFile)
             cout << " -- " << *pokeList[fightingPokemon] << " lost against " << *p << endl;
 
             delete pokeList[fightingPokemon];
-            p->atk.reset();
-            p->def.reset();
+            p->recharge();
             fightingPokemon++;
         }
     }

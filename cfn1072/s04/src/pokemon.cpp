@@ -30,7 +30,17 @@ void Pokemon::rest()
     this->atk.reset();
     this->def.reset();
 
+    this->asleep = false;
+
     this->currentMove = 0;   
+}
+
+void Pokemon::recharge()
+{
+    this->atk.reset();
+    this->def.reset();
+
+    this->currentMove = 0;  
 }
 
 void Pokemon::levelUp()
@@ -56,7 +66,6 @@ bool Pokemon::attack(Pokemon& other)
     if (this->asleep)
     {
         this->asleep = false;
-        Attack::applyDamage = true;
         return false;
     }
     

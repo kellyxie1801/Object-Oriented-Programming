@@ -33,6 +33,7 @@ public:
 
     bool isKO() const;
     void rest();
+    void recharge();
     void levelUp();
     
     string toString() const;
