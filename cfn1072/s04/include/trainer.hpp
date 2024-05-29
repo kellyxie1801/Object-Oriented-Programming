@@ -2,6 +2,7 @@
 #include "pokemon.hpp"
 #include <iostream>
 #include <fstream>
+#include <array>
 #include <macros.h>
 using std::ifstream, std::array;
  
