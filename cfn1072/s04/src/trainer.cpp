@@ -60,7 +60,6 @@ bool Trainer::encounter(ifstream& inputFile)
     while (fightingPokemon < MAX_POKEBALL)
     {        
         pokeList[fightingPokemon]->rest();
-        pokeList[fightingPokemon]->asleep = false;
         if (pokeList[fightingPokemon]->fightWith(*p))
         {
             cout << " -- " << *pokeList[fightingPokemon] << " won against " << *p << endl;
