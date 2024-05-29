@@ -56,6 +56,7 @@ bool Pokemon::attack(Pokemon& other)
     if (this->asleep)
     {
         this->asleep = false;
+        Attack::applyDamage = true;
         return false;
     }
     
