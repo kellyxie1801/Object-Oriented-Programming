@@ -65,7 +65,6 @@ bool Trainer::encounter(ifstream& inputFile)
             cout << " -- " << *pokeList[fightingPokemon] << " won against " << *p << endl;
 
             pokeList[fightingPokemon]->levelUp();
-            pokeList[fightingPokemon]->asleep = false;
             wonFight = true;
             break;
         }
