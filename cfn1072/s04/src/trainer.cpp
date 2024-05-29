@@ -81,7 +81,7 @@ bool Trainer::encounter(ifstream& inputFile)
     delete p;
 
     int swap = 0;
-    while (pokeList[swap] == nullptr)
+    while (pokeList[swap] == nullptr && swap < MAX_POKEBALL - 1)
     {
         swap++;
     }
