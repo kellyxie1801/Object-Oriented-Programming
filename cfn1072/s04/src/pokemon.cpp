@@ -40,6 +40,8 @@ void Pokemon::recharge()
     this->atk.reset();
     this->def.reset();
 
+    this->asleep = false;
+
     this->currentMove = 0;  
 }
 
