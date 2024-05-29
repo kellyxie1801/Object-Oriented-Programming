@@ -73,12 +73,14 @@ bool Trainer::encounter(ifstream& inputFile)
             cout << " -- " << *pokeList[fightingPokemon] << " lost against " << *p << endl;
 
             delete pokeList[fightingPokemon];
+            pokeList[fightingPokemon] = nullptr;
             p->recharge();
             fightingPokemon++;
         }
     }
 
     delete p;
+    p = nullptr;
 
     int swap = 0;
     while (pokeList[swap] == nullptr && swap < MAX_POKEBALL - 1)
