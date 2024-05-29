@@ -62,7 +62,7 @@ bool Trainer::encounter(ifstream& inputFile)
         pokeList[fightingPokemon]->rest();
         if (pokeList[fightingPokemon]->fightWith(*p))
         {
-            cout << *pokeList[fightingPokemon] << " won against " << *p << endl;
+            cout << " -- " << *pokeList[fightingPokemon] << " won against " << *p << endl;
 
             pokeList[fightingPokemon]->levelUp();
             wonFight = true;
@@ -70,7 +70,7 @@ bool Trainer::encounter(ifstream& inputFile)
         }
         else
         {
-            cout << *pokeList[fightingPokemon] << " lost against " << *p << endl;
+            cout << " -- " << *pokeList[fightingPokemon] << " lost against " << *p << endl;
 
             delete pokeList[fightingPokemon];
             p->atk.reset();
