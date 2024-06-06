@@ -105,6 +105,10 @@ void Pokemon::readStrategy(vector<string> tokens)
             for (int i = 0; i < 3; i++)
             {
                 int var = stoi(tokens[str]);
+                if (var > 2)
+                {
+                    throw WrongStrategyError(tokens, str);
+                }
                 strategy.push_back(var);
                 str++;
             }
@@ -117,6 +121,10 @@ void Pokemon::readStrategy(vector<string> tokens)
             for (int i = 0; i < 3; i++)
             {
                 int var = stoi(tokens[str]);
+                if (var > 2)
+                {
+                    throw WrongStrategyError(tokens, str);
+                }
                 strategy.push_back(var);
                 str++;
             }
