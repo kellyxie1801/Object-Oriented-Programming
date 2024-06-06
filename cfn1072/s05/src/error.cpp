@@ -3,19 +3,19 @@
 
 using std::cout, std::endl;
 
-WrongNameError::WrongNameError(vector<string> tokens) : tokens(tokens) {};
+WrongNameError::WrongNameError(vector<string> tokens) : tokens(tokens) {}
 void WrongNameError::message() const
 {
    cout << "ERROR : encountered unknown Pokemon (" << tokens[0] << "), exiting ..." << endl;
 }
 
-NegativeLevelError::NegativeLevelError(vector<string> tokens) : tokens(tokens) {};
+NegativeLevelError::NegativeLevelError(vector<string> tokens) : tokens(tokens) {}
 void NegativeLevelError::message() const
 {
     cout << "ERROR : negative level for "<< tokens[0] <<", exiting ..." << endl;
 }
 
-IncompleteStrategyError::IncompleteStrategyError(vector<string> tokens) : tokens(tokens) {};
+IncompleteStrategyError::IncompleteStrategyError(vector<string> tokens) : tokens(tokens) {}
 void IncompleteStrategyError::message() const
 {
     if (tokens.size() == 4)
@@ -28,19 +28,19 @@ void IncompleteStrategyError::message() const
     }
 }
 
-WrongStrategyError::WrongStrategyError(vector<string> tokens, int index) : tokens(tokens), index(index) {};
+WrongStrategyError::WrongStrategyError(vector<string> tokens, int index) : tokens(tokens), index(index) {}
 void WrongStrategyError::message() const
 {
     cout << "ERROR : wrong strategy input for " << tokens[0] << " (" << tokens[index] << "), exiting ..." << endl;
 }
 
-NoStrategyWarning::NoStrategyWarning(vector<string> tokens) : tokens(tokens) {};
+NoStrategyWarning::NoStrategyWarning(vector<string> tokens) : tokens(tokens) {}
 void NoStrategyWarning::message() const
 {
     cout << "WARNING : no strategy given for " << tokens[0] << " in input file, using 0 1 2 as default strategy" << endl;
 }
 
-TooMuchStrategyWarning::TooMuchStrategyWarning(vector<string> tokens) : tokens(tokens) {};
+TooMuchStrategyWarning::TooMuchStrategyWarning(vector<string> tokens) : tokens(tokens) {}
 void TooMuchStrategyWarning::message() const
 {
     int size = tokens.size();
@@ -54,7 +54,7 @@ void TooMuchStrategyWarning::message() const
     cout << ")" << endl;
 }
 
-NoLevelNorStrategyWarning::NoLevelNorStrategyWarning(vector<string> tokens) : tokens(tokens) {};
+NoLevelNorStrategyWarning::NoLevelNorStrategyWarning(vector<string> tokens) : tokens(tokens) {}
 void NoLevelNorStrategyWarning::message() const
 {
     cout << "WARNING : no level nor strategy given for " << tokens[0] << " in input file, using level=1 and 0 1 2 as default strategy" << endl;
