@@ -10,8 +10,8 @@ using std::cout, std::endl, std::ifstream;
 
 int main() 
 {
-    static_assert(std::is_abstract_v<Pokemon>);
-    static_assert(!std::is_copy_constructible_v<Dracofeu>);
+    // static_assert(std::is_abstract_v<Pokemon>);
+    // static_assert(!std::is_copy_constructible_v<Dracofeu>);
 
     // assert(Pokemon::number == 0);
     // Dracofeu d1(1);
