@@ -55,11 +55,9 @@ bool Pokemon::attack(Pokemon& other) {
     moves.at(strategy.at(currentMove))->execute(*this, other);
 
     // Increment attack
-    ++currentMove;
-    if (currentMove > int(strategy.size()-1) ) {
-        currentMove = 0;
-    }
-    return true;
+    currentMove++;
+    currentMove = currentMove % 3;
+    return true;  
 }
 bool Pokemon::fightWith(Pokemon& other) {
     int nRound = 0;
