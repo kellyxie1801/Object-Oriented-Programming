@@ -47,6 +47,7 @@ bool Trainer::encounter(ifstream& inputFile)
             int size = TeamRocket::pokemon.size();
             TeamRocket::pokemon[size] = std::move(*pokeList[0]);
             
+            delete pokeList[0];
             pokeList[0] = nullptr;
 
             int swap = 0;
