@@ -11,7 +11,17 @@ Pokemon::Pokemon(const string& name, int level) : name(name), level(level), curr
     number++;
 }
 
-Pokemon::Pokemon(Pokemon &&other) = default;
+Pokemon::Pokemon(Pokemon &&other) : name(std::move(other.name)),
+level(other.level),
+moves(std::move(other.moves)),
+strategy(std::move(other.strategy)),
+currentMove(other.currentMove),
+asleep(other.asleep),
+affected(other.affected),
+hp(std::move(other.hp)),
+atk(std::move(other.atk)),
+def(std::move(other.def))
+{};
 Pokemon& Pokemon::operator=(Pokemon &&other) = default;
 
 Pokemon::Pokemon(const Pokemon& other) 
