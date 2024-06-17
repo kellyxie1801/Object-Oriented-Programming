@@ -36,7 +36,7 @@ bool Trainer::encounter(ifstream& inputFile)
     // }
 
     bool stolen = false;
-    if(tokens[0] == "TeamRocket")
+    if(tokens[0] == "TeamRocket" && pokeList[0] != nullptr)
     {
         delete TeamRocket::pokemon;
         TeamRocket::pokemon = nullptr;
