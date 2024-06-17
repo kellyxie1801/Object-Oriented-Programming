@@ -6,5 +6,8 @@ Pokemon* TeamRocket::pokemon = nullptr;
 void TeamRocket::infos()
 {
     cout << "Pokemon stolen by TeamRocket :" << endl;
-    cout  << "- " << *pokemon << endl;  
+    if (pokemon != nullptr)
+    {
+        cout  << "- " << *pokemon << endl;  
+    }
 }
