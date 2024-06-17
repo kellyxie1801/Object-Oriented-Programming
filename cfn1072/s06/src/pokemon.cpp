@@ -5,10 +5,12 @@
 using std::cout, std::endl;
 
 int Pokemon::number = 0;
+int Pokemon::total = 0;
 
 Pokemon::Pokemon(const string& name, int level) : name(name), level(level), currentMove(0), asleep(false), affected(false), hp(Stat(true)), atk(Stat(false)), def(Stat(false)) 
 {
     number++;
+    total++;
 }
 
 Pokemon::Pokemon(const Pokemon& other) 
@@ -20,6 +22,7 @@ Pokemon::Pokemon(const Pokemon& other)
 Pokemon::~Pokemon() 
 {
     number--;
+    total--;
 }
 
 bool Pokemon::isKO() const
@@ -176,7 +179,7 @@ void Pokemon::readStrategy(vector<string> tokens)
 
 void Pokemon::infos()
 {
-    cout << "Number of Pokemons in the area : " << number << endl;
+    cout << "Number of Pokemons in the area : " << total << endl;
 }
 
 ostream& operator<<(ostream& out, const Pokemon& pok)

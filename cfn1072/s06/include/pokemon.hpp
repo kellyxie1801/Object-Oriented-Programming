@@ -29,6 +29,7 @@ public:
     Stat def;
     
     static int number;
+    static int total;
 public:
     Pokemon(const string& name, int level);
     

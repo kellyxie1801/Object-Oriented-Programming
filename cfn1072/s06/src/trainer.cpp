@@ -54,6 +54,22 @@ bool Trainer::encounter(ifstream& inputFile)
         }
 
         stolen = true;
+        Pokemon::number--;
+
+        int swap = 0;
+        while (pokeList[swap] == nullptr && swap < MAX_POKEBALL - 1)
+        {
+            swap++;
+        }
+        for (int i = 0; i < MAX_POKEBALL; i++)
+        {
+            pokeList[i] = pokeList[swap];
+            swap++;
+            if (swap >= MAX_POKEBALL)
+            {
+                break;
+            }
+        }
     }
 
     try
@@ -105,14 +121,8 @@ bool Trainer::encounter(ifstream& inputFile)
         
         p->setup();
 
-        if(stolen)
-        {
-            cout << " -- captured : " << *p << endl;
-            pokeList[0] = p;
-            return true;
-        }
 
-        if (Pokemon::number - 1 < MAX_POKEBALL)
+        if (Pokemon::number - 1 < MAX_POKEBALL || stolen)
         {
             cout << " -- captured : " << *p << endl;
 
