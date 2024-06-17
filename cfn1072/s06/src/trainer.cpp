@@ -36,7 +36,7 @@ bool Trainer::encounter(ifstream& inputFile)
     // }
 
     bool stolen = false;
-    if(tokens[0] == "TeamRocket" && pokeList[0] != nullptr)
+    if(tokens[0] == "TeamRocket")
     {
         delete TeamRocket::pokemon;
         TeamRocket::pokemon = nullptr;
@@ -54,8 +54,10 @@ bool Trainer::encounter(ifstream& inputFile)
         }
 
         stolen = true;
-        Pokemon::number--;
-
+        if (TeamRocket::pokemon != nullptr)
+        {
+            Pokemon::number--;
+        }
         int swap = 0;
         while (pokeList[swap] == nullptr && swap < MAX_POKEBALL - 1)
         {
