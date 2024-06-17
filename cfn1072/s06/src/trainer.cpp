@@ -35,38 +35,33 @@ bool Trainer::encounter(ifstream& inputFile)
     //     cout << t << endl;
     // }
 
+    bool stolen = false;
+    if(tokens[0] == "TeamRocket")
+    {
+        delete TeamRocket::pokemon;
+        TeamRocket::pokemon = nullptr;
+        TeamRocket::pokemon = pokeList[0];
+        pokeList[0] = nullptr;
+
+        string newline;
+        getline(inputFile, newline);
+        stringstream newss(newline);
+        string newtoken;
+        tokens.clear();
+        while (getline(newss, newtoken, ' '))
+        {
+            tokens.push_back(newtoken);
+        }
+
+        stolen = true;
+    }
+
     try
     {
         Pokemon* p = nullptr;
 
         string name; 
         name = tokens[0];
-
-        if(name == "TeamRocket")
-        {
-            int size = TeamRocket::pokemon.size();
-            TeamRocket::pokemon[size] = std::move(*pokeList[0]);
-            
-            delete pokeList[0];
-            pokeList[0] = nullptr;
-
-            int swap = 0;
-            while (pokeList[swap] == nullptr && swap < MAX_POKEBALL - 1)
-            {
-                swap++;
-            }
-            for (int i = 0; i < MAX_POKEBALL; i++)
-            {
-                pokeList[i] = pokeList[swap];
-                swap++;
-                if (swap >= MAX_POKEBALL)
-                {
-                    break;
-                }
-            }
-            
-            this->encounter(inputFile);
-        }
 
         int level;
         if (tokens.size() == 1)
@@ -110,6 +105,13 @@ bool Trainer::encounter(ifstream& inputFile)
         
         p->setup();
 
+        if(stolen)
+        {
+            cout << " -- captured : " << *p << endl;
+            pokeList[0] = p;
+            return true;
+        }
+
         if (Pokemon::number - 1 < MAX_POKEBALL)
         {
             cout << " -- captured : " << *p << endl;
@@ -117,7 +119,6 @@ bool Trainer::encounter(ifstream& inputFile)
             pokeList[Pokemon::number - 1] = p;
             return true;   
         }
-        
 
         int fightingPokemon = 0;
         bool wonFight = false;

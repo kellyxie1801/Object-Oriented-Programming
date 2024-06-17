@@ -12,16 +12,6 @@ class Stat
     const int& current;
     Stat(): limitToBase(false), current(_current) {}
     Stat(bool limitToBase): limitToBase(limitToBase), current(_current) {}
-    Stat(Stat&& other): base(std::move(other.base)), _current(std::move(other._current)), limitToBase(std::move(other.limitToBase)), current(std::move(other.current)){};
-    Stat& operator=(Stat&& other)
-    {
-        if (this == &other) {return *this;}
-        this->base = std::move(other.base);
-        this->_current = std::move(other._current);
-        this->limitToBase = std::move(other.limitToBase);
-        const_cast<int&>(this->current) = other.current;
-        return *this;
-    };
 
     void setBase(int value)
     {

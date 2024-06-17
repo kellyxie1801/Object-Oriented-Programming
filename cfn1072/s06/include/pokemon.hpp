@@ -31,8 +31,6 @@ public:
     static int number;
 public:
     Pokemon(const string& name, int level);
-    Pokemon(Pokemon&& other);
-    Pokemon& operator=(Pokemon&& other);
     
     virtual ~Pokemon();
 

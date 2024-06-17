@@ -4,7 +4,7 @@
 class TeamRocket
 {
     public:
-    static vector<Pokemon> pokemon;
+    static Pokemon* pokemon;
 
     public:
     static void infos();
