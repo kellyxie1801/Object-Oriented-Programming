@@ -22,7 +22,24 @@ hp(std::move(other.hp)),
 atk(std::move(other.atk)),
 def(std::move(other.def))
 {};
-Pokemon& Pokemon::operator=(Pokemon &&other) = default;
+Pokemon& Pokemon::operator=(Pokemon &&other)
+{
+    if (this != &other) 
+    {
+        name = std::move(other.name);
+        level = other.level;
+        moves = std::move(other.moves);
+        strategy = std::move(other.strategy);
+        currentMove = other.currentMove;
+        asleep = other.asleep;
+        affected = other.affected;
+        hp = std::move(other.hp);
+        atk = std::move(other.atk);
+        def = std::move(other.def);
+    }
+        
+    return *this;
+}
 
 Pokemon::Pokemon(const Pokemon& other) 
 { 
