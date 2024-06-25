@@ -45,12 +45,7 @@ try:
     mostUsedLettersNumber = mostUsedLetters[1]
     nUsedLetters = len(occurences)
 
-    analysis = """Analyze for text.txt
-    -- nLines : {:d}
-    -- nWords : {:d} ({:.2f})
-    -- nLetters : {:d}
-    -- most used letter(s) : {} ({:d})
-    -- number of different letter used : {:d}"""
+    analysis = "Analyze for text.txt\n-- nLines : {:d}\n-- nWords : {:d} ({:.2f})\n-- nLetters : {:d}\n-- most used letter(s) : {} ({:d})\n-- number of different letter used : {:d}"
 
     print(analysis.format(nLines, nWords, average, nLetters, mostUsedLettersLetters, mostUsedLettersNumber, nUsedLetters))
 except FileNotFoundError:
