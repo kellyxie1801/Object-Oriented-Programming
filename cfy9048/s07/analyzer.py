@@ -45,7 +45,7 @@ try:
     mostUsedLettersNumber = mostUsedLetters[1]
     nUsedLetters = len(occurences)
 
-    analysis = "Analyze for text.txt\n -- nLines : {:d}\n -- nWords : {:d} ({:.2f})\n -- nLetters : {:d}\n -- most used letter(s) : {} ({:d})\n -- number of different letter used : {:d}"
+    analysis = "Analyze for text.txt\n -- nLines : {:d}\n -- nWords : {:d} ({:.2f})\n -- nLetters : {:d}\n -- most used letter(s) : {} ({:d})\n -- number of different letters used : {:d}"
 
 
     print(analysis.format(nLines, nWords, average, nLetters, mostUsedLettersLetters, mostUsedLettersNumber, nUsedLetters))
