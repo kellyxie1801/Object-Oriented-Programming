@@ -189,7 +189,7 @@ class TeamRocket:
     
     @classmethod
     def infos(cls):
-        print("Pokemons stolen by TeamRocket :")
+        print("Pokemon stolen by TeamRocket :")
         if len(cls.loot) == 0:
             return
         for i in range(len(cls.loot)):
@@ -212,8 +212,8 @@ class Trainer:
             print(f"WARNING : no level nor strategy given for {name} in input file, using level=1 and 0 1 2 as default strategy")
             line += ["0", "1", "2"]
         else:
-            lvl = int(line[0])
-            if lvl < 0:
+            level = int(line[0])
+            if level < 0:
                 raise NegativeLevelError(name)
             line.pop(0)
 
