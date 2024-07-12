@@ -208,14 +208,15 @@ class Trainer:
         line.pop(0)
 
         level = 1
-        if len(line) == 0:
-            print(f"WARNING : no level nor strategy given for {name} in input file, using level=1 and 0 1 2 as default strategy")
-            line += ["0", "1", "2"]
-        else:
-            level = int(line[0])
-            if level < 0:
-                raise NegativeLevelError(name)
-            line.pop(0)
+        if name != "TeamRocket":
+            if len(line) == 0:
+                print(f"WARNING : no level nor strategy given for {name} in input file, using level=1 and 0 1 2 as default strategy")
+                line += ["0", "1", "2"]
+            else:
+                level = int(line[0])
+                if level < 0:
+                    raise NegativeLevelError(name)
+                line.pop(0)
 
         if name == "Ronflex":
             pokemon = Ronflex(level)
